@@ -1,9 +1,9 @@
 {
-  "timestamp_utc": "2026-12-03T15:26:15.398836+00:00",
+  "timestamp_utc": "2026-12-04T21:21:07.563203+00:00",
   "universe": 503,
-  "evaluated": 347,
+  "evaluated": 346,
   "special_review": 137,
-  "errors": 19,
+  "errors": 20,
   "processed": 503,
   "missing": [],
   "source": "GitHub community dataset",
