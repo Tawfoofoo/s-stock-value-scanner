@@ -1,0 +1,57 @@
+name: Research SEC cache pilot
+on:
+  push:
+    branches:
+      - research/quality-v7
+    paths:
+      - research_fundamental_cache.py
+      - research_filing_refresh.py
+      - .github/workflows/research-sec-cache.yml
+
+permissions:
+  contents: read
+concurrency:
+  group: research-sec-cache
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run offline unit tests
+        run: python -m unittest -v research_fundamental_cache research_filing_refresh
+      - name: Check opt-in SEC contact configuration
+        id: live
+        env:
+          SEC_RESEARCH_USER_AGENT: ${{ secrets.SEC_RESEARCH_USER_AGENT }}
+        run: |
+          if [ -n "$SEC_RESEARCH_USER_AGENT" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Live pilot skipped; configure SEC_RESEARCH_USER_AGENT to opt in."
+          fi
+      - name: Restore public SEC facts cache
+        if: steps.live.outputs.enabled == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .research-sec-cache/facts.sqlite
+          key: sec-facts-research-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            sec-facts-research-v1-${{ runner.os }}-
+      - name: Run four-company live pilot
+        id: pilot
+        if: steps.live.outputs.enabled == 'true'
+        env:
+          SEC_RESEARCH_USER_AGENT: ${{ secrets.SEC_RESEARCH_USER_AGENT }}
+        run: python research_filing_refresh.py --pilot
+      - name: Save public SEC facts cache
+        if: steps.pilot.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .research-sec-cache/facts.sqlite
+          key: sec-facts-research-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
