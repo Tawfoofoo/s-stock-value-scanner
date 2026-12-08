@@ -42,6 +42,7 @@ def index_facts(facts):
                 accn=x['accn']; v=x['val']
                 if not isinstance(accn,str) or not accn or isinstance(v,bool) or not isinstance(v,(int,float)) or not isfinite(v): continue
                 g[(end,filed,accn)][field].add(v)
+                if field not in BAL: g[(end,filed,accn)]['_starts'].add(x['start'])
             except (TypeError,ValueError,KeyError): continue
     return g
 
@@ -57,6 +58,7 @@ def score_at(g,asof):
         filed=max(k[1] for k in visible if k[0]==fy)
         matches=[k for k in visible if k[:2]==(fy,filed)]
         if len(matches)!=1: raise ValueError('ambiguous annual vintage')
+        if len(g[matches[0]]['_starts'])>1: raise ValueError('conflicting annual period start')
         keys.append(matches[0])
     def unique(k,field):
         v=g[k][field]
@@ -141,6 +143,9 @@ class BonusTests(unittest.TestCase):
     def test_negative_fcf(self):
         g=self.fixture();g[max(g)]['capex']={200}
         self.assertEqual(score_at(g,'2026-12-07')['fcf_bonus'],0)
+    def test_period_conflict(self):
+        g=self.fixture();g[max(g)]['_starts']={'2025-01-01','2025-01-02'}
+        self.assertRaises(ValueError,score_at,g,'2026-12-07')
     def test_index_vintage(self):
         f={'facts':{'us-gaap':{FLOW['ocf']:{'units':{'USD':[dict(form='10-K',start='2025-01-01',end='2025-12-31',filed='2026-03-01',accn='x',val=10)]}}}}}
         self.assertEqual(len(index_facts(f)),1)
