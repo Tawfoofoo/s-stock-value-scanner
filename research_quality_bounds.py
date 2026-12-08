@@ -80,7 +80,7 @@ class BoundsTests(unittest.TestCase):
         return {'Quality Score':str(s),'FCF years':str(y),'ROE (%)':str(roe),'D/E (x)':str(de)}
     def test_perfect(self): self.assertEqual(possible_scores(self.row(100)),[100])
     def test_no_bonus_three_years(self): self.assertEqual(possible_scores(self.row(90,3)),[100])
-    def test_bonus_certain(self): self.assertEqual(possible_scores(self.row(94)),[100*84/90])
+    def test_bonus_certain(self): self.assertEqual(possible_scores(self.row(94,de=.8)),[100*84/90])
     def test_ambiguous(self):
         scores=possible_scores(self.row(70))
         self.assertEqual(scores,[100*60/90,100*70/90]); self.assertEqual(classify(scores),'uncertain')
