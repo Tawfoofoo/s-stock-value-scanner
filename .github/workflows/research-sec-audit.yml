@@ -6,6 +6,7 @@ on:
     paths:
       - research_sec_audit.py
       - research_sec_coverage_v2.py
+      - research_smart_fallback.py
       - .github/workflows/research-sec-audit.yml
 permissions:
   contents: read
@@ -19,7 +20,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Audit unit tests
-        run: python -m unittest -v research_sec_audit research_sec_coverage_v2
+        run: python -m unittest -v research_sec_audit research_sec_coverage_v2 research_smart_fallback
       - name: Restore exact benchmark cache
         uses: actions/cache/restore@v4
         with:
@@ -30,11 +31,14 @@ jobs:
         run: python research_sec_audit.py --asof 2026-12-07
       - name: Evaluate exact cash flow pair and alternate tags offline
         run: python research_sec_coverage_v2.py --asof 2026-12-07
+      - name: Audit bounded fallback against cached annual observations
+        run: python research_smart_fallback.py --asof 2026-12-07
       - uses: actions/upload-artifact@v4
         with:
           name: sec-coverage-audit
           path: |
             sec_coverage_audit.json
             sec_coverage_v2.json
+            sec_fallback_audit.json
           if-no-files-found: error
           retention-days: 14
