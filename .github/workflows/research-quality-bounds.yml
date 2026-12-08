@@ -1,0 +1,35 @@
+name: Research V6 quality bonus ablation
+on:
+  push:
+    branches:
+      - research/quality-v7
+    paths:
+      - research_quality_bounds.py
+      - .github/workflows/research-quality-bounds.yml
+permissions:
+  contents: read
+jobs:
+  ablation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run score enumeration tests
+        run: python -m unittest -v research_quality_bounds
+      - name: Checkout immutable V6 snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: 31c493fdfa5a30e253d515232f5587494b47bdd7
+          path: v6-baseline
+          persist-credentials: false
+      - name: Reproduce score bounds on V6 snapshot
+        run: python research_quality_bounds.py v6-baseline/data/latest_scan.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quality-ablation
+          path: quality_ablation.json
+          if-no-files-found: error
+          retention-days: 14
