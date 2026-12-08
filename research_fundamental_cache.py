@@ -5,6 +5,7 @@ Use a persistent private path; SQLite on an ephemeral runner does not survive jo
 """
 import json
 import sqlite3
+from contextlib import closing
 import time
 import unittest
 from tempfile import TemporaryDirectory
@@ -16,7 +17,7 @@ class FactsCache:
         if not 0 < ttl <= 7*86400:
             raise ValueError('TTL must be positive and at most seven days')
         self.path, self.ttl, self.clock = str(path), ttl, clock
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute('CREATE TABLE IF NOT EXISTS sec_facts_v1 (cik TEXT PRIMARY KEY, fetched REAL NOT NULL, payload TEXT NOT NULL)')
 
     @staticmethod
@@ -42,7 +43,7 @@ class FactsCache:
         """
         k = self.key(cik)
         now = self.clock()
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             row = db.execute('SELECT fetched,payload FROM sec_facts_v1 WHERE cik=?', (k,)).fetchone()
         if row and not force and 0 <= now-row[0] < self.ttl:
             try:
@@ -55,7 +56,7 @@ class FactsCache:
             obj = loader(k)
             payload = self.validate(k,obj)
             fetched = self.clock()
-            with sqlite3.connect(self.path) as db:
+            with closing(sqlite3.connect(self.path)) as db, db:
                 db.execute('INSERT INTO sec_facts_v1 VALUES (?,?,?) ON CONFLICT(cik) DO UPDATE SET fetched=excluded.fetched,payload=excluded.payload WHERE excluded.fetched >= sec_facts_v1.fetched', (k,fetched,payload))
             return {'status':'READY','source':'REFRESH','fetched_at':fetched,'facts':obj}
         except Exception as exc:
@@ -97,7 +98,7 @@ class CacheTests(unittest.TestCase):
         self.assertRaises(ValueError,self.cache.get,'../1',self.load)
     def test_corrupted_payload(self):
         self.cache.get(1,self.load)
-        with sqlite3.connect(self.path) as db: db.execute("UPDATE sec_facts_v1 SET payload='not json'")
+        with closing(sqlite3.connect(self.path)) as db, db: db.execute("UPDATE sec_facts_v1 SET payload='not json'")
         self.assertEqual(self.cache.get(1,self.load)['source'],'REFRESH')
 
 
