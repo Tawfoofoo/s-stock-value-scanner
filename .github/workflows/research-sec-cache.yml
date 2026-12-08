@@ -58,6 +58,7 @@ jobs:
         with:
           name: sec-benchmark-report
           path: .research-sec-cache/benchmark.json
+          include-hidden-files: true
           if-no-files-found: warn
           retention-days: 14
       - name: Save public SEC facts cache
