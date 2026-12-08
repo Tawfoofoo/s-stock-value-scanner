@@ -1,0 +1,51 @@
+name: Research historical bonus ablation
+on:
+  push:
+    branches:
+      - research/quality-v7
+    paths:
+      - research_bonus_events.py
+      - research_event_review.py
+      - .github/workflows/research-bonus-events.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bonus-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test proxy quality and independent event review
+        run: python -m unittest -v research_quality research_bonus_events research_event_review
+      - name: Restore exact SEC cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .research-sec-cache/facts.sqlite
+          key: sec-facts-research-v1-Linux-47980593166-1
+          fail-on-cache-miss: true
+      - name: Download frozen CDC event artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: sec-cdc-event-study
+          run-id: 47983759524
+          github-token: ${{ github.token }}
+          path: frozen-events
+      - name: Verify existing event report
+        run: python research_event_review.py frozen-events/sec_cdc_event_study.json
+      - name: Evaluate historical bonus ablation on matched annual inputs
+        env:
+          SEC_RESEARCH_USER_AGENT: ${{ secrets.SEC_RESEARCH_USER_AGENT }}
+        run: python research_bonus_events.py frozen-events/sec_cdc_event_study.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sec-bonus-event-audit
+          path: |
+            event_review.json
+            sec_bonus_event_audit.json
+          if-no-files-found: warn
+          retention-days: 14
