@@ -6,6 +6,9 @@ on:
     paths:
       - research_fundamental_cache.py
       - research_filing_refresh.py
+      - research_sec_benchmark.py
+      - research_sec_pilot.py
+      - research_history.py
       - .github/workflows/research-sec-cache.yml
 
 permissions:
@@ -16,14 +19,14 @@ concurrency:
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Run offline unit tests
-        run: python -m unittest -v research_fundamental_cache research_filing_refresh
+        run: python -m unittest -v research_fundamental_cache research_filing_refresh research_sec_benchmark
       - name: Check opt-in SEC contact configuration
         id: live
         env:
@@ -43,12 +46,20 @@ jobs:
           key: sec-facts-research-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             sec-facts-research-v1-${{ runner.os }}-
-      - name: Run four-company live pilot
+      - name: Run 50-company live benchmark
         id: pilot
         if: steps.live.outputs.enabled == 'true'
         env:
           SEC_RESEARCH_USER_AGENT: ${{ secrets.SEC_RESEARCH_USER_AGENT }}
-        run: python research_filing_refresh.py --pilot
+        run: python research_sec_benchmark.py --live
+      - name: Upload research benchmark report
+        if: always() && steps.live.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sec-benchmark-report
+          path: .research-sec-cache/benchmark.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Save public SEC facts cache
         if: steps.pilot.outcome == 'success'
         uses: actions/cache/save@v4
