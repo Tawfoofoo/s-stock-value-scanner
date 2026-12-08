@@ -1,0 +1,63 @@
+name: Research hybrid Yahoo cache shadow
+on:
+  push:
+    branches:
+      - research/quality-v7
+    paths:
+      - research_hybrid_shadow.py
+      - research_period_alignment.py
+      - .github/workflows/research-hybrid-shadow.yml
+permissions:
+  contents: read
+concurrency:
+  group: research-hybrid-shadow
+  cancel-in-progress: false
+jobs:
+  persistent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SEC_RESEARCH_USER_AGENT: ${{ secrets.SEC_RESEARCH_USER_AGENT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@v4
+        with:
+          ref: 31c493fdfa5a30e253d515232f5587494b47bdd7
+          path: v6-baseline
+          persist-credentials: false
+      - name: Install reference dependencies
+        run: pip install -r v6-baseline/requirements.txt
+      - name: Test expiry, invalidation and parity
+        run: python -m unittest -v research_shadow_replay research_persistent_shadow research_period_alignment research_hybrid_shadow
+      - name: Cold process — capture annual cache
+        id: cold
+        continue-on-error: true
+        run: python research_hybrid_shadow.py cold --root "$RUNNER_TEMP/hybrid-annual-shadow" --reference-dir v6-baseline
+      - name: Warm process — verify cache or use live fallback
+        id: warm
+        continue-on-error: true
+        run: python research_hybrid_shadow.py warm --root "$RUNNER_TEMP/hybrid-annual-shadow" --reference-dir v6-baseline
+      - name: Upload diagnostic reports only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hybrid-shadow-report
+          path: |
+            hybrid_cold.json
+            hybrid_warm.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Remove temporary provider statements
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/hybrid-annual-shadow"
+      - name: Enforce pilot parity
+        if: always()
+        env:
+          COLD: ${{ steps.cold.outcome }}
+          WARM: ${{ steps.warm.outcome }}
+        run: test "$COLD" = success && test "$WARM" = success
