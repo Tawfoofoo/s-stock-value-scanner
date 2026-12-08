@@ -8,6 +8,7 @@ on:
       - research_sec_coverage_v2.py
       - research_smart_fallback.py
       - research_fcf_share.py
+      - research_sec_capital_proxy.py
       - .github/workflows/research-sec-audit.yml
 permissions:
   contents: read
@@ -21,7 +22,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Audit unit tests
-        run: python -m unittest -v research_sec_audit research_sec_coverage_v2 research_smart_fallback research_fcf_share
+        run: python -m unittest -v research_sec_audit research_sec_coverage_v2 research_smart_fallback research_fcf_share research_capital research_sec_capital_proxy
       - name: Restore exact benchmark cache
         uses: actions/cache/restore@v4
         with:
@@ -36,6 +37,8 @@ jobs:
         run: python research_smart_fallback.py --asof 2026-12-07
       - name: Compare FCF and FCF per share on matched periods
         run: python research_fcf_share.py --asof 2026-12-07
+      - name: Audit capital efficiency proxies on cached annual statements
+        run: python research_sec_capital_proxy.py --asof 2026-12-07
       - uses: actions/upload-artifact@v4
         with:
           name: sec-coverage-audit
@@ -44,5 +47,6 @@ jobs:
             sec_coverage_v2.json
             sec_fallback_audit.json
             sec_fcf_share_audit.json
+            sec_capital_proxy_audit.json
           if-no-files-found: error
           retention-days: 14
