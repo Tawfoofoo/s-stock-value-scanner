@@ -1,0 +1,17 @@
+ticker,sector,fiscal_end,ocf_usd_m,capex_usd_m,source_url,snapshot_asof
+AAPL,Technology,2022-09-24,122151,10708,https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm,2026-04-01
+AAPL,Technology,2023-09-30,110543,10959,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm,2026-04-01
+AAPL,Technology,2024-09-28,118254,9447,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm,2026-04-01
+AAPL,Technology,2025-09-27,111482,12715,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm,2026-04-01
+MSFT,Technology,2022-06-30,89035,23886,https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm,2026-04-01
+MSFT,Technology,2023-06-30,87582,28107,https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm,2026-04-01
+MSFT,Technology,2024-06-30,118548,44477,https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm,2026-04-01
+MSFT,Technology,2025-06-30,136162,64551,https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm,2026-04-01
+PG,Consumer Staples,2022-06-30,16723,3156,https://www.sec.gov/Archives/edgar/data/80424/000008042424000083/pg-20240630.htm,2026-04-01
+PG,Consumer Staples,2023-06-30,16848,3062,https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm,2026-04-01
+PG,Consumer Staples,2024-06-30,19846,3322,https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm,2026-04-01
+PG,Consumer Staples,2025-06-30,17817,3773,https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm,2026-04-01
+KO,Consumer Staples,2022-12-31,11018,1484,https://www.sec.gov/Archives/edgar/data/21344/000002134425000011/ko-20241231.htm,2026-04-01
+KO,Consumer Staples,2023-12-31,11599,1852,https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm,2026-04-01
+KO,Consumer Staples,2024-12-31,6805,2064,https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm,2026-04-01
+KO,Consumer Staples,2025-12-31,7408,2112,https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm,2026-04-01
