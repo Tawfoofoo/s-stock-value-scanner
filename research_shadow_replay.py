@@ -143,9 +143,31 @@ def evaluate_frozen(engine,symbol,sector,bundle,history):
         return engine.evaluate(symbol,sector=sector)
 
 
+# Only documented deterministic V6 data/valuation rejections count as comparable.
+# Unexpected exceptions, cache errors, missing data and provider failures remain review.
+REJECTION_EXACT={
+    'Non-positive normalized FCF',
+    'Non-positive/invalid Base Fair Value',
+    'Invalid price/shares',
+    'Stale annual FCF statements',
+    'Missing annual FCF (direct and CFO/capex unavailable)',
+}
+
+
+def outcome(engine,symbol,sector,bundle,history):
+    try:
+        output,indicators=evaluate_frozen(engine,symbol,sector,bundle,history)
+        return {'status':'OK','output':output,'indicators':indicators}
+    except ValueError as exc:
+        reason=str(exc)
+        if reason in REJECTION_EXACT or reason.startswith('Insufficient consecutive annual FCF history (<3 years); found='):
+            return {'status':'REJECTED','reason':reason}
+        raise
+
+
 def replay(engine,symbol,sector,bundle,history,directory,captured_at):
     start=time.perf_counter()
-    original,original_ind=evaluate_frozen(engine,symbol,sector,bundle,history)
+    baseline=outcome(engine,symbol,sector,bundle,history)
     baseline_s=time.perf_counter()-start
     start=time.perf_counter()
     raw=pack(symbol,bundle[2:],captured_at)
@@ -156,8 +178,19 @@ def replay(engine,symbol,sector,bundle,history,directory,captured_at):
     frames=unpack(path.read_text(encoding='utf-8'),symbol,utc_now())
     read_s=time.perf_counter()-start
     start=time.perf_counter()
-    candidate,candidate_ind=evaluate_frozen(engine,symbol,sector,(*bundle[:2],*frames),history)
+    alternate=outcome(engine,symbol,sector,(*bundle[:2],*frames),history)
     replay_s=time.perf_counter()-start
+    if baseline['status']!='OK' or alternate['status']!='OK':
+        same=(baseline['status']==alternate['status']=='REJECTED' and baseline['reason']==alternate['reason'])
+        return {'symbol':symbol,'status':'MATCHED REJECTION' if same else 'MISMATCH',
+                'differences':[] if same else ['evaluation_outcome'],
+                'baseline_outcome':baseline['status'],'candidate_outcome':alternate['status'],
+                'baseline_reason':baseline.get('reason'),'candidate_reason':alternate.get('reason'),
+                'baseline_evaluate_seconds':baseline_s,'cache_write_seconds':write_s,
+                'cache_read_seconds':read_s,'replay_evaluate_seconds':replay_s,
+                'bytes':path.stat().st_size}
+    original,original_ind=baseline['output'],baseline['indicators']
+    candidate,candidate_ind=alternate['output'],alternate['indicators']
     diff=compare(original,candidate)
     try:
         pd.testing.assert_frame_equal(original_ind,candidate_ind,check_exact=True)
@@ -205,15 +238,17 @@ def live(reference_dir):
             rows.append(r)
             time.sleep(1)
     matched=sum(r['status']=='MATCH' for r in rows)
+    rejected=sum(r['status']=='MATCHED REJECTION' for r in rows)
+    parity=(matched>0 and matched+rejected==len(SAMPLE))
     report={'reference':REFERENCE,'requested':len(SAMPLE),'attempted':len(rows),
-            'matched':matched,'mismatched':sum(r['status']=='MISMATCH' for r in rows),
+            'matched':matched,'matched_rejections':rejected,'mismatched':sum(r['status']=='MISMATCH' for r in rows),
             'needs_review':sum(r['status']=='NEEDS REVIEW' for r in rows),
-            'status':'PARITY PILOT PASS' if matched==len(SAMPLE) else 'INCOMPLETE OR MISMATCH',
+            'status':'PARITY PILOT PASS' if parity else 'INCOMPLETE OR MISMATCH',
             'rows':rows,
             'note':'Frozen same-provider replay only. No live refresh, persistent cross-run reuse, API savings, or ten-day shadow test. Temporary annual files removed.'}
     Path('shadow_replay_report.json').write_text(json.dumps(report,indent=2,allow_nan=False),encoding='utf-8')
     print(json.dumps(report,indent=2,allow_nan=False))
-    return 0 if matched==len(SAMPLE) else 1
+    return 0 if parity else 1
 
 
 class ReplayTests(unittest.TestCase):
@@ -247,6 +282,34 @@ class ReplayTests(unittest.TestCase):
         a={'Quality Score':70,'CDC Buy today':True,'Base FV ($)':10.0}
         self.assertEqual(compare(a,{**a,'Base FV ($)':10.000000001}),[])
         self.assertEqual(compare(a,{**a,'Quality Score':71,'CDC Buy today':1}),['CDC Buy today','Quality Score'])
+    def test_expected_rejection_parity(self):
+        from types import SimpleNamespace
+        def reject(*args,**kwargs): raise ValueError('Non-positive normalized FCF')
+        engine=SimpleNamespace(evaluate=reject,fundamentals=None,history=None)
+        f=self.frame()
+        with tempfile.TemporaryDirectory() as tmp:
+            r=replay(engine,'A','Technology',({}, {}, f,f,f),f,Path(tmp),utc_now())
+        self.assertEqual(r['status'],'MATCHED REJECTION')
+        self.assertEqual(r['baseline_reason'],r['candidate_reason'])
+        self.assertNotIn('eligible',r)
+    def test_rejection_mismatch(self):
+        from types import SimpleNamespace
+        engine=SimpleNamespace(fundamentals=None,history=None)
+        def reject(*args,**kwargs):
+            f=engine.fundamentals('A')[2]
+            if isinstance(f.columns[0],str): raise ValueError('Stale annual FCF statements')
+            raise ValueError('Non-positive normalized FCF')
+        engine.evaluate=reject
+        f=self.frame()
+        with tempfile.TemporaryDirectory() as tmp:
+            r=replay(engine,'A','Technology',({}, {}, f,f,f),f,Path(tmp),utc_now())
+        self.assertEqual(r['status'],'MISMATCH')
+    def test_unexpected_exception(self):
+        from types import SimpleNamespace
+        def fail(*args,**kwargs): raise ValueError('unexpected failure')
+        engine=SimpleNamespace(evaluate=fail,fundamentals=None,history=None)
+        f=self.frame()
+        self.assertRaises(ValueError,outcome,engine,'A','Technology',({}, {}, f,f,f),f)
     def test_missing_field(self):
         self.assertEqual(compare({'x':None},{}),['x'])
 
