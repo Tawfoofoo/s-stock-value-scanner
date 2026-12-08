@@ -1,0 +1,25 @@
+name: Research daily shadow offline validation
+on:
+  push:
+    branches:
+      - research/quality-v7
+    paths:
+      - research_daily_shadow.py
+      - .github/workflows/research-daily-shadow-tests.yml
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install test dependencies
+        run: pip install -r requirements.txt
+      - name: Validate local shadow ledger and fallback behavior
+        run: python -m unittest -v research_daily_shadow
