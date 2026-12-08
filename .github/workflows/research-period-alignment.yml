@@ -1,0 +1,36 @@
+name: Research fiscal period alignment diagnostic
+on:
+  push:
+    branches:
+      - research/quality-v7
+    paths:
+      - research_period_alignment.py
+      - .github/workflows/research-period-alignment.yml
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SEC_RESEARCH_USER_AGENT: ${{ secrets.SEC_RESEARCH_USER_AGENT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Test fiscal period diagnosis
+        run: python -m unittest -v research_period_alignment
+      - name: Check actual dates and original 10-K anchors
+        run: python research_period_alignment.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fiscal-period-diagnostic
+          path: period_alignment_report.json
+          if-no-files-found: warn
+          retention-days: 14
