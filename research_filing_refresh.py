@@ -11,6 +11,7 @@ from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 from research_fundamental_cache import FactsCache
 
 
@@ -80,19 +81,44 @@ class SecClient:
         if not agent or '@' not in agent or '\n' in agent or '\r' in agent:
             raise ValueError('set SEC_RESEARCH_USER_AGENT to organization and real contact email')
         self.agent, self.last = agent, None
-        self.requests = {'submissions':0, 'facts':0}
+        self.requests = {'submissions':0, 'facts':0, 'ticker_map':0}
+        self.bytes = dict.fromkeys(self.requests, 0)
+        self.errors = dict.fromkeys(self.requests, 0)
+        self.blocked = False
+        self.consecutive_errors = 0
+
     def get(self, key, kind):
         key = FactsCache.key(key)
+        if kind not in ('submissions','facts'):
+            raise ValueError('unsupported request kind')
         path = ('submissions/CIK'+key+'.json' if kind=='submissions' else 'api/xbrl/companyfacts/CIK'+key+'.json')
+        return self._json('https://data.sec.gov/'+path, kind)
+
+    def ticker_map(self):
+        return self._json('https://www.sec.gov/files/company_tickers.json', 'ticker_map')
+
+    def _json(self, url, kind):
+        if self.blocked:
+            raise RuntimeError('SEC circuit breaker open')
         if self.last is not None:
             time.sleep(max(0, 1-(time.monotonic()-self.last)))
         self.last = time.monotonic()
         self.requests[kind] += 1
-        with urlopen(Request('https://data.sec.gov/'+path, headers={'User-Agent':self.agent,'Accept':'application/json'}), timeout=30) as response:
-            raw = response.read(64*1024*1024+1)
-        if len(raw)>64*1024*1024:
-            raise ValueError('response too large')
-        return json.loads(raw)
+        try:
+            with urlopen(Request(url, headers={'User-Agent':self.agent,'Accept':'application/json'}), timeout=30) as response:
+                raw = response.read(64*1024*1024+1)
+            self.bytes[kind] += len(raw)
+            if len(raw)>64*1024*1024:
+                raise ValueError('response too large')
+            result = json.loads(raw)
+            self.consecutive_errors = 0
+            return result
+        except Exception as exc:
+            self.errors[kind] += 1
+            self.consecutive_errors += 1
+            if (isinstance(exc, HTTPError) and exc.code in (403,429)) or self.consecutive_errors>=3:
+                self.blocked = True
+            raise
 
 
 def pilot():
