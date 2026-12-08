@@ -1,0 +1,44 @@
+name: Research V6 same-provider cache replay
+on:
+  push:
+    branches:
+      - research/quality-v7
+    paths:
+      - research_shadow_replay.py
+      - .github/workflows/research-shadow-replay.yml
+permissions:
+  contents: read
+concurrency:
+  group: research-shadow-replay
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Checkout pinned production V6 reference
+        uses: actions/checkout@v4
+        with:
+          ref: 31c493fdfa5a30e253d515232f5587494b47bdd7
+          path: v6-baseline
+          persist-credentials: false
+      - name: Install reference dependencies
+        run: pip install -r v6-baseline/requirements.txt
+      - name: Run cache integrity tests
+        run: python -m unittest -v research_shadow_replay
+      - name: Run same-provider frozen replay
+        run: python research_shadow_replay.py --reference-dir v6-baseline
+      - name: Upload comparison report only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadow-replay-report
+          path: shadow_replay_report.json
+          if-no-files-found: warn
+          retention-days: 14
