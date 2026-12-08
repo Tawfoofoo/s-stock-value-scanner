@@ -1,4 +1,5 @@
 name: Research SEC cache pilot
+# Live benchmark requested after SEC contact configuration.
 on:
   push:
     branches:
