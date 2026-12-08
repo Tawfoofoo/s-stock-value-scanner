@@ -1,0 +1,74 @@
+name: Research hybrid cache end-to-end speed
+on:
+  push:
+    branches:
+      - research/quality-v7
+    paths:
+      - research_hybrid_speed.py
+      - .github/workflows/research-hybrid-speed.yml
+permissions:
+  contents: read
+concurrency:
+  group: research-hybrid-speed
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SEC_RESEARCH_USER_AGENT: ${{ secrets.SEC_RESEARCH_USER_AGENT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@v4
+        with:
+          ref: 31c493fdfa5a30e253d515232f5587494b47bdd7
+          path: v6-baseline
+          persist-credentials: false
+      - name: Install reference dependencies
+        run: pip install -r v6-baseline/requirements.txt
+      - name: Test cache-hit and fallback control flow
+        run: python -m unittest -v research_hybrid_speed
+      - name: Seed verified cache outside timed trial
+        id: seed
+        continue-on-error: true
+        run: python research_hybrid_shadow.py cold --root "$RUNNER_TEMP/speed-annual-shadow" --reference-dir v6-baseline
+      - name: Direct V6 fresh data benchmark
+        id: direct
+        continue-on-error: true
+        run: python research_hybrid_speed.py direct --root "$RUNNER_TEMP/speed-annual-shadow" --reference-dir v6-baseline
+      - name: Hybrid warm cache benchmark
+        id: hybrid
+        continue-on-error: true
+        run: python research_hybrid_speed.py hybrid --root "$RUNNER_TEMP/speed-annual-shadow" --reference-dir v6-baseline
+      - name: Compare wall time and outcomes
+        id: review
+        continue-on-error: true
+        run: python research_hybrid_speed.py review
+      - name: Upload derived reports only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hybrid-speed-report
+          path: |
+            hybrid_cold.json
+            speed_direct.json
+            speed_hybrid.json
+            speed_comparison.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Remove temporary annual statements
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/speed-annual-shadow"
+      - name: Enforce comparison integrity
+        if: always()
+        env:
+          SEED: ${{ steps.seed.outcome }}
+          DIRECT: ${{ steps.direct.outcome }}
+          HYBRID: ${{ steps.hybrid.outcome }}
+          REVIEW: ${{ steps.review.outcome }}
+        run: test "$SEED" = success && test "$DIRECT" = success && test "$HYBRID" = success && test "$REVIEW" = success
