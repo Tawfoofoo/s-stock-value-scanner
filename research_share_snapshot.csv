@@ -1,0 +1,13 @@
+ticker,fiscal_end,weighted_average_basic_common_shares_m,source_url,snapshot_asof
+AAPL,2023-09-30,15744.231,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm,2026-04-01
+AAPL,2024-09-28,15343.783,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm,2026-04-01
+AAPL,2025-09-27,14948.5,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm,2026-04-01
+MSFT,2023-06-30,7446,https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm,2026-04-01
+MSFT,2024-06-30,7431,https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm,2026-04-01
+MSFT,2025-06-30,7433,https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm,2026-04-01
+INTC,2023-12-30,4190,https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm,2026-04-01
+INTC,2024-12-28,4280,https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm,2026-04-01
+INTC,2025-12-27,4530,https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm,2026-04-01
+BA,2023-12-31,605.8,https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm,2026-04-01
+BA,2024-12-31,646.9,https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm,2026-04-01
+BA,2025-12-31,759.8,https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm,2026-04-01
