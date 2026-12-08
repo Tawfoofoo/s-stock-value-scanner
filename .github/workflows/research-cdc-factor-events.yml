@@ -1,0 +1,44 @@
+name: Research CDC factor event study
+on:
+  push:
+    branches:
+      - research/quality-v7
+    paths:
+      - research_cdc_factor_events.py
+      - .github/workflows/research-cdc-factor-events.yml
+permissions:
+  contents: read
+concurrency:
+  group: research-cdc-factor-events
+  cancel-in-progress: false
+jobs:
+  event-study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install research price dependencies
+        run: pip install 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'yfinance>=0.2.50,<2'
+      - name: Verify CDC and event-study unit tests
+        run: python -m unittest -v research_cdc_factor_events research_fcf_share
+      - name: Restore exact SEC sample
+        uses: actions/cache/restore@v4
+        with:
+          path: .research-sec-cache/facts.sqlite
+          key: sec-facts-research-v1-Linux-47980593166-1
+          fail-on-cache-miss: true
+      - name: Run exploratory CDC factor event study
+        env:
+          SEC_RESEARCH_USER_AGENT: ${{ secrets.SEC_RESEARCH_USER_AGENT }}
+        run: python research_cdc_factor_events.py
+      - name: Upload report including coverage failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sec-cdc-event-study
+          path: sec_cdc_event_study.json
+          if-no-files-found: warn
+          retention-days: 14
