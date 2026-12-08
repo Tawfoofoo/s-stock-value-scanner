@@ -1,0 +1,98 @@
+# TEMPLATE ONLY: install as .github/workflows/daily-shadow.yml in a NEW PRIVATE repository.
+# Never install on the public scanner or production repositories.
+name: Private V7 daily shadow
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 23 * * 1-5'
+permissions:
+  contents: read
+concurrency:
+  group: private-v7-shadow
+  cancel-in-progress: false
+jobs:
+  shadow:
+    # Separate opt-in confirms permission for private provider-data retention.
+    if: github.event.repository.private == true && vars.ENABLE_PRIVATE_SHADOW == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SEC_RESEARCH_USER_AGENT: ${{ secrets.SEC_RESEARCH_USER_AGENT }}
+      SHADOW_ROOT: ${{ runner.temp }}/private-v7-shadow
+    steps:
+      - name: Check private repository
+        env:
+          PRIVATE: ${{ github.event.repository.private }}
+        run: test "$PRIVATE" = true
+      - uses: actions/checkout@v4
+        with:
+          repository: Tawfoofoo/s-stock-value-scanner
+          ref: 88756184cae0580fa1291354084c110fc750ed69
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Tawfoofoo/s-stock-value-scanner
+          ref: 31c493fdfa5a30e253d515232f5587494b47bdd7
+          path: v6-baseline
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies and test
+        run: |
+          pip install -r v6-baseline/requirements.txt
+          cd research
+          python -m unittest -v research_daily_shadow research_hybrid_shadow
+      - name: Restore prior private state
+        id: restore
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.SHADOW_ROOT }}
+          key: private-v7-shadow-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: private-v7-shadow-v2-
+      - name: Record prior session count
+        id: before
+        run: |
+          mkdir -p "$SHADOW_ROOT/reports"
+          echo "count=$(find "$SHADOW_ROOT/reports" -maxdepth 1 -name '*.json' -type f | wc -l | tr -d ' ')" >> "$GITHUB_OUTPUT"
+      - name: Run one completed-session shadow scan
+        id: scan
+        continue-on-error: true
+        run: |
+          python research/research_daily_shadow.py --root "$SHADOW_ROOT" --reference-dir "$GITHUB_WORKSPACE/v6-baseline" --confirm-private-storage
+      - name: Detect new session report
+        id: recorded
+        if: always() && steps.before.outcome == 'success'
+        env:
+          BEFORE: ${{ steps.before.outputs.count }}
+        run: |
+          COUNT=$(find "$SHADOW_ROOT/reports" -maxdepth 1 -name '*.json' -type f | wc -l | tr -d ' ')
+          if [ "$COUNT" -eq "$((BEFORE+1))" ]; then
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Save private cache and audit state
+        if: always() && steps.recorded.outputs.new == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.SHADOW_ROOT }}
+          key: private-v7-shadow-v2-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Archive derived reports only
+        if: always() && steps.recorded.outputs.new == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadow-ledger-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.SHADOW_ROOT }}/reports/*.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Remove runner-local copies
+        if: always()
+        run: rm -rf "$SHADOW_ROOT"
+      - name: Require newly recorded clean session
+        if: always()
+        env:
+          SCAN: ${{ steps.scan.outcome }}
+          NEW: ${{ steps.recorded.outputs.new }}
+        run: test "$SCAN" = success && test "$NEW" = true
