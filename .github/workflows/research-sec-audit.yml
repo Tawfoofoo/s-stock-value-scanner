@@ -1,0 +1,35 @@
+name: Research SEC coverage audit
+on:
+  push:
+    branches:
+      - research/quality-v7
+    paths:
+      - research_sec_audit.py
+      - .github/workflows/research-sec-audit.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Audit unit tests
+        run: python -m unittest -v research_sec_audit
+      - name: Restore exact benchmark cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .research-sec-cache/facts.sqlite
+          key: sec-facts-research-v1-Linux-47980593166-1
+          fail-on-cache-miss: true
+      - name: Audit without SEC network requests
+        run: python research_sec_audit.py --asof 2026-12-07
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sec-coverage-audit
+          path: sec_coverage_audit.json
+          if-no-files-found: error
+          retention-days: 14
