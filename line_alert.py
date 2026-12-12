@@ -106,6 +106,17 @@ def main():
     new_buy = buys - previous_buy
 
     stamp = report['timestamp_utc']
+    current_snapshot = None
+    reasons = {}
+    # Optional analytics only: never block legacy alert delivery.
+    try:
+        from value_entry import snapshot, entry_reason
+        current_snapshot = snapshot(df.to_dict('records'), stamp)
+        previous_snapshot = state.get('value_entry_snapshot', {})
+        if previous_snapshot.get('stamp') == state.get('last_report'):
+            reasons = {t: entry_reason(previous_snapshot, current_snapshot, t, MIN_UP, MIN_Q) for t in new}
+    except Exception as exc:
+        print('Value entry attribution unavailable:', type(exc).__name__, flush=True)
     lines = [
         '📈 US Stock Value Scanner V6 Final',
         f'📅 Daily Scan Report | {stamp}',
@@ -121,7 +132,9 @@ def main():
 
     lines.extend(['', '🆕 NEW VALUE ALERT'])
     if new:
-        lines.extend(stock_line(row) for _, row in good[good['Ticker'].isin(new)].iterrows())
+        for _, row in good[good['Ticker'].isin(new)].iterrows():
+            lines.append(stock_line(row))
+            lines.append('Entry Reason: ' + reasons.get(row['Ticker'], 'Unknown (no comparable previous snapshot)'))
     else:
         lines.append('None')
 
@@ -164,6 +177,7 @@ def main():
                 'value_alerted': sorted(current),
                 'buy_alerted': sorted(buys),
                 'last_report': stamp,
+                **({'value_entry_snapshot': current_snapshot} if current_snapshot is not None else {}),
             },
             indent=2,
         ),
