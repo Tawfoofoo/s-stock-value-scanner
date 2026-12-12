@@ -1,0 +1,60 @@
+name: LINE value entry preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/line-value-entry-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test attribution
+        run: python -m unittest -v test_value_entry
+      - name: Send labeled historical preview only
+        env:
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_TO_USER_ID: ${{ secrets.LINE_USER_ID }}
+        run: |
+          python - <<'PY'
+          import csv, json, os, subprocess, uuid
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+          from value_entry import snapshot, entry_reason
+          def historical(ref, stamp):
+              content = subprocess.check_output(['git', 'show', ref + ':data/latest_scan.csv'], text=True)
+              return snapshot(csv.DictReader(content.splitlines()), stamp)
+          old = historical('a73ff78b04fefd9eeda52ca456381b82ec7f26d0', '2026-12-11T06:16:19+00:00')
+          new = historical('d44d5e5e646896ba2fe2c3a566b48a2fd33534fa', '2026-12-12T06:13:45+00:00')
+          lines = ['🧪 TEST PREVIEW — US Stock Value Scanner V6 Final', 'Value Entry Attribution V1 | Historical data: 2026-12-12', 'Preview only — not a new signal or live scan.', '', '🆕 NEW VALUE ALERT (EXAMPLE)']
+          for ticker in ('CF', 'WDAY'):
+              r = new['rows'][ticker]
+              reason = entry_reason(old, new, ticker)
+              if not reason.startswith('Price Driven'):
+                  raise RuntimeError('Unexpected historical attribution')
+              lines.extend(['', f"{ticker} | Price ${r['p']:.2f} | Fair ${r['f']:.2f} | Upside {r['u']:.2f}% | Quality {r['q']:g}/100 | CDC {r['cdc']}", 'Entry Reason: ' + reason])
+          lines.extend(['', 'TEST ONLY — no scanner state changed.'])
+          token = os.environ['LINE_CHANNEL_ACCESS_TOKEN'].strip()
+          uid = os.environ['LINE_TO_USER_ID'].strip()
+          if not token or not uid:
+              raise RuntimeError('LINE configuration missing')
+          payload = json.dumps({'to': uid, 'messages': [{'type':'text', 'text':'\n'.join(lines)}]}).encode()
+          key = str(uuid.uuid5(uuid.NAMESPACE_URL, 'us-v6-value-entry-preview:' + os.environ['GITHUB_RUN_ID']))
+          req = Request('https://api.line.me/v2/bot/message/push', data=payload, headers={'Authorization':'Bearer ' + token, 'Content-Type':'application/json', 'X-Line-Retry-Key':key}, method='POST')
+          try:
+              with urlopen(req, timeout=25) as response:
+                  print('LINE API accepted preview:', response.status)
+          except HTTPError as exc:
+              if exc.code != 409:
+                  raise RuntimeError('LINE preview failed, HTTP ' + str(exc.code)) from None
+              print('LINE API previously accepted this preview')
+          PY
