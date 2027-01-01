@@ -1,157 +1,157 @@
 Ticker,Sector,Status,Reason,Scanned UTC
-ACGL,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:03:44.477053+00:00
-AEE,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:03:55.598392+00:00
-AEP,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:03:56.098618+00:00
-AFL,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:03:56.598828+00:00
-AIG,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:03:57.099067+00:00
-AIZ,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:03:57.599301+00:00
-AJG,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:03:58.099499+00:00
-ALB,Materials,Error,Non-positive normalized FCF,2026-12-31T20:04:07.564566+00:00
-ALL,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:04:09.679981+00:00
-AMP,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:04:23.859226+00:00
-AMT,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:04:24.359474+00:00
-AON,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:04:28.245919+00:00
-APD,Materials,Error,Non-positive normalized FCF,2026-12-31T20:04:40.091723+00:00
-APO,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:04:42.558326+00:00
-ARES,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:04:46.708226+00:00
-ATO,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:04:47.208517+00:00
-AWK,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:04:51.216495+00:00
-AXP,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:04:53.467742+00:00
-BAC,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:04:57.679524+00:00
-BE,Industrials,Error,Non-positive normalized FCF,2026-12-31T20:05:16.629507+00:00
-BEN,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:05:17.129794+00:00
-BG,Consumer Staples,Error,Non-positive normalized FCF,2026-12-31T20:05:26.783943+00:00
-BLK,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:05:32.532633+00:00
-BNY,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:05:34.873587+00:00
-BRK-B,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:05:37.164384+00:00
-BRO,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:05:37.664609+00:00
-BX,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:05:39.918193+00:00
-BXP,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:05:40.418420+00:00
-C,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:05:40.918623+00:00
-CB,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:05:51.681711+00:00
-CBOE,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:05:52.181941+00:00
-CBRE,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:05:52.682177+00:00
-CCI,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:05:53.182421+00:00
-CEG,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:05:59.279053+00:00
-CFG,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:06:01.539525+00:00
-CINF,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:06:10.840588+00:00
-CME,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:06:16.855478+00:00
-CMS,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:06:20.778071+00:00
-CNP,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:06:22.894589+00:00
-COF,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:06:26.311546+00:00
-COIN,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:06:28.735411+00:00
-CPAY,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:06:36.246221+00:00
-CPT,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:06:38.516313+00:00
-CSGP,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:06:47.898495+00:00
-D,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:06:59.081410+00:00
-DLR,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:07:24.025958+00:00
-DOC,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:07:26.144181+00:00
-DTE,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:07:33.938235+00:00
-DUK,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:07:34.438443+00:00
-ECHO,Communication Services,Error,Non-positive normalized FCF,2026-12-31T20:07:49.127717+00:00
-ED,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:07:54.243562+00:00
-EG,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:07:56.621804+00:00
-EIX,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:07:57.122037+00:00
-EQIX,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:08:06.488832+00:00
-ERIE,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:08:08.849663+00:00
-ES,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:08:09.349933+00:00
-ESS,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:08:09.850137+00:00
-ETR,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:08:12.141393+00:00
-EVRG,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:08:12.641602+00:00
-EXC,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:08:14.833511+00:00
-EXR,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:08:20.909146+00:00
-FDS,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:08:31.693501+00:00
-FDXF,Industrials,Error,Insufficient daily price history,2026-12-31T20:08:40.216207+00:00
-FE,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:08:40.716437+00:00
-FIS,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:08:46.401276+00:00
-FISV,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:08:46.901483+00:00
-FITB,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:08:47.401718+00:00
-FRT,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:08:55.112852+00:00
-FSLR,Information Technology,Error,Non-positive normalized FCF,2026-12-31T20:09:03.096417+00:00
-GL,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:09:24.921867+00:00
-GM,Consumer Discretionary,Error,Non-positive normalized FCF,2026-12-31T20:09:34.452836+00:00
-GPN,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:09:41.956271+00:00
-GS,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:09:44.182959+00:00
-HBAN,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:09:50.050499+00:00
-HIG,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:09:53.751221+00:00
-HONA,Industrials,Error,Insufficient daily price history,2026-12-31T20:10:05.959463+00:00
-HOOD,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:10:06.459644+00:00
-HST,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:10:17.202847+00:00
-IBKR,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:10:24.818263+00:00
-ICE,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:10:27.278422+00:00
-INTC,Information Technology,Error,Non-positive normalized FCF,2026-12-31T20:10:43.832559+00:00
-INVH,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:10:45.978860+00:00
-IRM,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:10:51.699204+00:00
-IVZ,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:11:00.358420+00:00
-JKHY,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:11:08.252968+00:00
-JPM,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:11:10.767524+00:00
-KEY,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:11:13.034650+00:00
-KIM,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:11:16.996222+00:00
-KKR,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:11:17.496445+00:00
-L,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:11:26.612033+00:00
-LITE,Information Technology,Error,Non-positive normalized FCF,2026-12-31T20:11:47.924515+00:00
-LNT,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:11:53.443550+00:00
-LUV,Industrials,Error,Non-positive normalized FCF,2026-12-31T20:12:06.142810+00:00
-MA,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:12:11.286505+00:00
-MAA,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:12:11.786702+00:00
-MCO,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:12:20.890199+00:00
-MET,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:12:27.803558+00:00
-MRNA,Health Care,Error,Non-positive normalized FCF,2026-12-31T20:12:53.083774+00:00
-MRSH,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:12:53.584044+00:00
-MS,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:12:55.698069+00:00
-MSCI,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:12:56.198268+00:00
-MTB,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:13:00.172971+00:00
-NCLH,Consumer Discretionary,Error,Non-positive normalized FCF,2026-12-31T20:13:11.580074+00:00
-NDAQ,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:13:12.080343+00:00
-NEE,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:13:14.524933+00:00
-NI,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:13:21.271421+00:00
-NRG,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:13:27.162716+00:00
-NTRS,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:13:31.152742+00:00
-O,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:13:42.127922+00:00
-PCG,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:14:08.247052+00:00
-PEG,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:14:08.747276+00:00
-PFG,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:14:12.980370+00:00
-PGR,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:14:15.221742+00:00
-PLD,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:14:21.065689+00:00
-PNC,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:14:25.065236+00:00
-PNW,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:14:27.196515+00:00
-PPL,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:14:31.333000+00:00
-PRU,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:14:31.833209+00:00
-PSA,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:14:35.254719+00:00
-PYPL,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:14:40.974758+00:00
-REG,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:14:48.449613+00:00
-RF,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:14:50.591353+00:00
-RJF,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:14:51.091585+00:00
-RKT,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:14:51.591842+00:00
-ROIV,Health Care,Error,Non-positive normalized FCF,2026-12-31T20:15:02.670478+00:00
-SBAC,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:15:16.499240+00:00
-SCHW,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:15:21.688269+00:00
-SKYD,Communication Services,Error,Stale annual FCF statements,2026-12-31T20:15:33.055214+00:00
-SMCI,Information Technology,Error,Non-positive normalized FCF,2026-12-31T20:15:42.846419+00:00
-SNDK,Information Technology,Error,Non-positive normalized FCF,2026-12-31T20:15:54.415136+00:00
-SO,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:15:56.520607+00:00
-SPG,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:15:58.688397+00:00
-SPGI,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:15:59.188615+00:00
-SRE,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:15:59.688805+00:00
-STT,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:16:03.827150+00:00
-SYF,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:16:13.597929+00:00
-TFC,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:16:29.395485+00:00
-TROW,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:16:45.202851+00:00
-TRV,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:16:45.703065+00:00
-TTWO,Communication Services,Error,Non-positive normalized FCF,2026-12-31T20:17:00.049367+00:00
-UDR,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:17:14.061754+00:00
-USB,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:17:25.324286+00:00
-V,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:17:25.824492+00:00
-VICI,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:17:28.002415+00:00
-VMRK,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:17:33.928595+00:00
-VST,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:17:42.520688+00:00
-VTR,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:17:45.933854+00:00
-VYLR,Consumer Staples,Error,Insufficient daily price history,2026-12-31T20:17:54.684102+00:00
-WEC,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:18:03.607479+00:00
-WELL,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:18:04.107740+00:00
-WFC,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:18:04.607976+00:00
-WRB,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:18:10.617928+00:00
-WTW,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:18:14.878850+00:00
-WY,Real Estate,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:18:15.379144+00:00
-XEL,Utilities,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:18:17.618927+00:00
-XYZ,Financials,Special Review,Special Review: sector-specific valuation required,2026-12-31T20:18:21.818713+00:00
+ACGL,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:14:53.901383+00:00
+AEE,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:15:05.602970+00:00
+AEP,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:15:06.103176+00:00
+AFL,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:15:06.603443+00:00
+AIG,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:15:07.103654+00:00
+AIZ,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:15:07.603873+00:00
+AJG,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:15:08.104082+00:00
+ALB,Materials,Error,Non-positive normalized FCF,2027-01-01T20:15:17.758815+00:00
+ALL,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:15:19.900245+00:00
+AMP,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:15:34.317692+00:00
+AMT,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:15:34.817887+00:00
+AON,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:15:38.565051+00:00
+APD,Materials,Error,Non-positive normalized FCF,2027-01-01T20:15:50.175413+00:00
+APO,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:15:52.598994+00:00
+ARES,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:15:56.571257+00:00
+ATO,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:15:57.071480+00:00
+AWK,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:16:01.275144+00:00
+AXP,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:16:03.491674+00:00
+BAC,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:16:07.628409+00:00
+BE,Industrials,Error,Non-positive normalized FCF,2027-01-01T20:16:25.715421+00:00
+BEN,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:16:26.215713+00:00
+BG,Consumer Staples,Error,Non-positive normalized FCF,2027-01-01T20:16:35.878878+00:00
+BLK,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:16:41.575788+00:00
+BNY,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:16:44.049622+00:00
+BRK-B,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:16:46.411664+00:00
+BRO,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:16:46.911890+00:00
+BX,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:16:49.057968+00:00
+BXP,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:16:49.558215+00:00
+C,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:16:50.058446+00:00
+CB,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:17:00.720902+00:00
+CBOE,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:17:01.221105+00:00
+CBRE,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:17:01.721327+00:00
+CCI,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:17:02.221554+00:00
+CEG,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:17:08.261508+00:00
+CFG,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:17:10.454011+00:00
+CINF,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:17:19.797661+00:00
+CME,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:17:25.951515+00:00
+CMS,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:17:30.053693+00:00
+CNP,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:17:32.115811+00:00
+COF,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:17:35.481678+00:00
+COIN,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:17:37.911102+00:00
+CPAY,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:17:45.433399+00:00
+CPT,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:17:47.732281+00:00
+CSGP,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:17:56.935279+00:00
+D,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:18:08.317316+00:00
+DLR,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:18:33.838315+00:00
+DOC,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:18:35.913405+00:00
+DTE,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:18:43.893645+00:00
+DUK,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:18:44.393841+00:00
+ECHO,Communication Services,Error,Non-positive normalized FCF,2027-01-01T20:18:59.117361+00:00
+ED,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:19:04.188781+00:00
+EG,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:19:07.011015+00:00
+EIX,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:19:07.511225+00:00
+EQIX,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:19:17.038822+00:00
+ERIE,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:19:19.347381+00:00
+ES,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:19:19.847589+00:00
+ESS,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:19:20.347805+00:00
+ETR,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:19:22.587157+00:00
+EVRG,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:19:23.087361+00:00
+EXC,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:19:25.363393+00:00
+EXR,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:19:31.349155+00:00
+FDS,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:19:42.113123+00:00
+FDXF,Industrials,Error,Insufficient daily price history,2027-01-01T20:19:50.725746+00:00
+FE,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:19:51.225983+00:00
+FIS,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:19:56.998845+00:00
+FISV,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:19:57.499037+00:00
+FITB,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:19:57.999287+00:00
+FRT,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:20:05.001534+00:00
+FSLR,Information Technology,Error,Non-positive normalized FCF,2027-01-01T20:20:12.931031+00:00
+GL,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:20:34.598031+00:00
+GM,Consumer Discretionary,Error,Non-positive normalized FCF,2027-01-01T20:20:44.310075+00:00
+GPN,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:20:52.045783+00:00
+GS,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:20:54.373780+00:00
+HBAN,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:21:00.408512+00:00
+HIG,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:21:04.688976+00:00
+HONA,Industrials,Error,Insufficient daily price history,2027-01-01T20:21:16.966827+00:00
+HOOD,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:21:17.467025+00:00
+HST,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:21:28.397960+00:00
+IBKR,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:21:36.197994+00:00
+ICE,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:21:38.567024+00:00
+INTC,Information Technology,Error,Non-positive normalized FCF,2027-01-01T20:21:55.213170+00:00
+INVH,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:21:57.454539+00:00
+IRM,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:22:03.644612+00:00
+IVZ,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:22:12.647475+00:00
+JKHY,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:22:21.243777+00:00
+JPM,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:22:23.522366+00:00
+KEY,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:22:25.780438+00:00
+KIM,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:22:29.677777+00:00
+KKR,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:22:30.178036+00:00
+L,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:22:39.597302+00:00
+LITE,Information Technology,Error,Non-positive normalized FCF,2027-01-01T20:23:01.095473+00:00
+LNT,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:23:07.174001+00:00
+LUV,Industrials,Error,Non-positive normalized FCF,2027-01-01T20:23:20.543801+00:00
+MA,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:23:26.350885+00:00
+MAA,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:23:26.851119+00:00
+MCO,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:23:36.471719+00:00
+MET,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:23:43.717439+00:00
+MRNA,Health Care,Error,Non-positive normalized FCF,2027-01-01T20:24:09.881205+00:00
+MRSH,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:24:10.381483+00:00
+MS,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:24:12.606071+00:00
+MSCI,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:24:13.106264+00:00
+MTB,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:24:17.264218+00:00
+NCLH,Consumer Discretionary,Error,Non-positive normalized FCF,2027-01-01T20:24:28.595426+00:00
+NDAQ,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:24:29.095679+00:00
+NEE,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:24:31.401115+00:00
+NI,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:24:38.448047+00:00
+NRG,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:24:44.411018+00:00
+NTRS,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:24:48.644912+00:00
+O,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:24:59.960412+00:00
+PCG,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:25:27.537880+00:00
+PEG,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:25:28.038132+00:00
+PFG,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:25:32.109180+00:00
+PGR,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:25:34.482291+00:00
+PLD,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:25:40.127754+00:00
+PNC,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:25:44.123250+00:00
+PNW,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:25:46.294063+00:00
+PPL,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:25:50.727705+00:00
+PRU,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:25:51.227906+00:00
+PSA,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:25:54.620539+00:00
+PYPL,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:26:00.298728+00:00
+REG,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:26:07.867671+00:00
+RF,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:26:09.959154+00:00
+RJF,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:26:10.459346+00:00
+RKT,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:26:10.959553+00:00
+ROIV,Health Care,Error,Non-positive normalized FCF,2027-01-01T20:26:22.342343+00:00
+SBAC,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:26:36.007131+00:00
+SCHW,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:26:41.425000+00:00
+SKYD,Communication Services,Error,Stale annual FCF statements,2027-01-01T20:26:52.871744+00:00
+SMCI,Information Technology,Error,Non-positive normalized FCF,2027-01-01T20:27:02.344250+00:00
+SNDK,Information Technology,Error,Non-positive normalized FCF,2027-01-01T20:27:13.858604+00:00
+SO,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:27:16.051862+00:00
+SPG,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:27:18.203026+00:00
+SPGI,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:27:18.703242+00:00
+SRE,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:27:19.203459+00:00
+STT,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:27:23.191362+00:00
+SYF,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:27:32.744430+00:00
+TFC,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:27:49.030545+00:00
+TROW,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:28:05.755859+00:00
+TRV,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:28:06.256068+00:00
+TTWO,Communication Services,Error,Non-positive normalized FCF,2027-01-01T20:28:20.993194+00:00
+UDR,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:28:35.110635+00:00
+USB,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:28:46.382405+00:00
+V,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:28:46.882623+00:00
+VICI,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:28:49.021338+00:00
+VMRK,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:28:54.695528+00:00
+VST,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:29:01.941454+00:00
+VTR,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:29:05.338288+00:00
+VYLR,Consumer Staples,Error,Insufficient daily price history,2027-01-01T20:29:13.997650+00:00
+WEC,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:29:23.489996+00:00
+WELL,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:29:23.990202+00:00
+WFC,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:29:24.490417+00:00
+WRB,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:29:30.634433+00:00
+WTW,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:29:35.078110+00:00
+WY,Real Estate,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:29:35.578348+00:00
+XEL,Utilities,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:29:37.797823+00:00
+XYZ,Financials,Special Review,Special Review: sector-specific valuation required,2027-01-01T20:29:41.928623+00:00
